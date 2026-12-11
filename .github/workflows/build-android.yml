@@ -68,7 +68,7 @@ jobs:
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             VERSI="${GITHUB_REF_NAME#v}"
           else
-            VERSI="0.1.0"
+            VERSI="$(grep -m1 '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')"
           fi
           flutter build apk --release --target-platform android-arm64 \
             --build-name="$VERSI" --build-number="$GITHUB_RUN_NUMBER" \
@@ -89,7 +89,7 @@ jobs:
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             VERSION="$GITHUB_REF_NAME"
           else
-            VERSION="v0.1.0"
+            VERSION="v$(grep -m1 '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')"
           fi
           APK_NAME="AwanDesaAndroid-${VERSION}.apk"
           cp build/app/outputs/flutter-apk/app-release.apk "$APK_NAME"

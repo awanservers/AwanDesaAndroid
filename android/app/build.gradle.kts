@@ -50,6 +50,26 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+
+        // Target HP arm64 saja (perangkat >2021). Tanpa ini lib native
+        // ML Kit pemindai QR ikut terbawa untuk x86_64 + armeabi-v7a
+        // (±8,7 MB mubazir di APK v0.1.0).
+        ndk {
+            abiFilters += "arm64-v8a"
+        }
+    }
+
+    packaging {
+        jniLibs {
+            // Sabuk pengaman: buang lib ABI lain dari dependency
+            // (ML Kit) bila abiFilters saja tidak cukup.
+            excludes += setOf(
+                "lib/x86_64/**",
+                "lib/x86/**",
+                "lib/armeabi-v7a/**",
+                "lib/armeabi/**",
+            )
+        }
     }
 
     signingConfigs {
